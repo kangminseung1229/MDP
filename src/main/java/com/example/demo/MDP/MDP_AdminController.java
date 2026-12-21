@@ -110,13 +110,23 @@ public class MDP_AdminController {
     }
 
     @GetMapping("/add")
-    public String add(Model model, @RequestParam int count) {
-        mdpPurchaseCode mp = new mdpPurchaseCode();
+    public String add(Model model, @RequestParam(required = false) String count) {
+        int addCount;
+        try {
+            addCount = Integer.parseInt(count);
+        } catch (NumberFormatException ex) {
+            return "redirect:manage";
+        }
+        if (addCount < 1) {
+            return "redirect:manage";
+        }
 
         Random random = new Random();
-        long last = mdpRepo.lastColumn();
+        Long lastId = mdpRepo.lastColumn();
+        long last = lastId == null ? 0L : lastId;
 
-        for (int i = 0; i < count; i++) {
+        for (int i = 0; i < addCount; i++) {
+            mdpPurchaseCode mp = new mdpPurchaseCode();
             String pc = "THINKUS_";
             mp.setId(Long.valueOf(i + last + 1l)); // id 설정
             for (int j = 0; j < 5; j++) {

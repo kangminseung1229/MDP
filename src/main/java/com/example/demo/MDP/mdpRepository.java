@@ -27,7 +27,7 @@ public interface mdpRepository extends JpaRepository<mdpPurchaseCode, Long> {
     Long countByUserOrCodeAndUserIsNotNull(String code, String user);
 
     @Query(value = "SELECT id FROM mdpPurchaseCode order by id desc limit 1", nativeQuery = true)
-    long lastColumn();
+    Long lastColumn();
 
     @Query(value = "SELECT user FROM mdpPurchaseCode WHERE CODE=:user", nativeQuery = true)
     String findUser(String user);
